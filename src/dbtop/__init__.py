@@ -1,4 +1,4 @@
-"""dbtop: htop for dbt, driven by dbt Fusion's OpenTelemetry output."""
+"""dbtop: htop for dbt, driven by dbt v2's OpenTelemetry output."""
 
 from dbtop.events import Event
 from dbtop.panels.base import Context, Panel

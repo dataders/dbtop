@@ -29,6 +29,42 @@ def fmt_clock(sec: float) -> str:
     return f"{sec // 3600:02d}:{sec % 3600 // 60:02d}:{sec % 60:02d}"
 
 
+def fmt_seconds(sec: float | None) -> str:
+    if sec is None:
+        return "—"
+    if sec < 60:
+        return f"{sec:.1f}s"
+    if sec < 3600:
+        return f"{int(sec // 60)}m{int(sec % 60):02d}s"
+    return f"{int(sec // 3600)}h{int(sec % 3600 // 60):02d}m"
+
+
+def fmt_age(sec: float) -> str:
+    """How long ago, compactly: 'just now', '42s ago', '3m ago', '5h ago', '2d ago'."""
+    sec = max(0.0, sec)
+    if sec < 5:
+        return "just now"
+    for unit, size in (("d", 86400), ("h", 3600), ("m", 60)):
+        if sec >= size:
+            return f"{int(sec // size)}{unit} ago"
+    return f"{int(sec)}s ago"
+
+
+def fmt_bytes(n: int) -> str:
+    size = float(n)
+    for unit in ("B", "KB", "MB", "GB"):
+        if size < 1024 or unit == "GB":
+            return f"{size:.0f} {unit}" if unit == "B" else f"{size:.1f} {unit}"
+        size /= 1024
+    return f"{size:.1f} TB"
+
+
+def fmt_count(n: int | None) -> str:
+    if n is None:
+        return "—"
+    return f"{n / 1000:.1f}k" if n >= 10_000 else f"{n:,}"
+
+
 def bar(frac: float, width: int, style: str) -> Text:
     """A horizontal progress bar with 1/8-cell resolution."""
     width = max(1, width)

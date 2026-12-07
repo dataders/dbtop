@@ -2,13 +2,14 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, replace
-from typing import ClassVar
+from collections.abc import Mapping, Sequence
+from dataclasses import dataclass, field, replace
+from typing import Any, ClassVar
 
 from rich.console import RenderableType
 
 from dbtop.events import NS, Event
-from dbtop.state import RunState
+from dbtop.state import InvocationSummary, RunState
 from dbtop.widgets import series
 
 
@@ -16,14 +17,20 @@ from dbtop.widgets import series
 class Context:
     """Everything a panel needs to draw one frame.
 
-    `width` is the panel's inner width in cells (inside its border and padding);
+    `width` and `height` are the panel's inner size in cells (inside its border and padding);
+    `height` is 0 while the dashboard is still asking panels how tall they want to be.
     `screen_height` is the whole terminal's height, useful for scaling charts.
+    `history` lists the invocations that finished before the current one, oldest first.
+    `options` carries settings from the command line, e.g. `target_dir` and `console`.
     """
 
     state: RunState
     now_ns: int
     width: int
     screen_height: int
+    height: int = 0
+    history: Sequence[InvocationSummary] = ()
+    options: Mapping[str, Any] = field(default_factory=dict)
 
     @property
     def now(self) -> int:
@@ -68,6 +75,9 @@ class Context:
 
     def with_width(self, width: int) -> Context:
         return replace(self, width=max(1, width))
+
+    def with_size(self, width: int, height: int) -> Context:
+        return replace(self, width=max(1, width), height=max(1, height))
 
 
 class Panel:

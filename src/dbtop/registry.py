@@ -17,6 +17,7 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from dbtop.panels.base import Panel
 
+BUILTIN_MODULES = ("dbtop.panels.builtin", "dbtop.panels.project")
 _PANELS: dict[str, type[Panel]] = {}
 _loaded = False
 
@@ -34,7 +35,8 @@ def _load() -> None:
     if _loaded:
         return
     _loaded = True
-    importlib.import_module("dbtop.panels.builtin")
+    for module in BUILTIN_MODULES:
+        importlib.import_module(module)
     from dbtop.panels.base import Panel
 
     for ep in entry_points(group="dbtop.panels"):
