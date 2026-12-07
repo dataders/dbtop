@@ -1,0 +1,28 @@
+[project]
+name = "dbtop"
+version = "0.1.0"
+description = "htop for dbt: a live terminal dashboard for dbt Fusion runs, driven by OpenTelemetry"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["rich>=13"]
+keywords = ["dbt", "opentelemetry", "tui", "observability"]
+
+[project.scripts]
+dbtop = "dbtop.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

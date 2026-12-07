@@ -1,0 +1,13 @@
+[project]
+name = "dbtop-errors"
+version = "0.1.0"
+description = "Example dbtop plugin: a panel listing failed and warning nodes"
+requires-python = ">=3.11"
+dependencies = ["dbtop"]
+
+[project.entry-points."dbtop.panels"]
+errors = "dbtop_errors:Errors"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
